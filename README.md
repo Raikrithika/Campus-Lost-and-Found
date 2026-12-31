@@ -1,63 +1,71 @@
-Campus Lost and Found 🎓
+CampusConnect – Campus Lost & Found 🎓
 
-Project Overview
+🌐 Live Demo
 
-Campus Lost and Found is a web-based platform designed to help college students report lost items and find belongings that have been misplaced on campus.
+Live Website: https://campus-lost-and-found-26jc.onrender.com
 
-The system provides a centralized platform where students can share information about lost and found items, making the recovery process easier and more organized.
+GitHub Repository: https://github.com/Raikrithika/Campus-Lost-and-Found
 
-Problem Statement
+📌 Project Overview
 
-Students often lose personal belongings on campus, and finding them can be difficult due to the lack of a centralized reporting system. This project aims to simplify the process through a digital platform.
+CampusConnect is a web-based Campus Lost and Found platform designed to help students report lost belongings, discover found items, and reconnect with their missing possessions.
 
-Key Features
+The platform provides a centralized system for reporting, searching, claiming, and managing lost and found items within a college campus.
 
-- Web-based campus lost and found platform.
-- User-friendly interface.
+🎯 Problem Statement
+
+Students often lose personal belongings on campus, and recovering them can be difficult due to the absence of a centralized reporting system. CampusConnect provides a digital solution to make the process easier, faster, and more organized.
+
+✨ Key Features
+
+- Report lost and found items.
+- Browse all reported items.
+- Search and filter items.
+- Upload item images.
+- Submit claims for found items.
 - Admin login and dashboard.
+- Admin claim management.
 - Notifications page.
-- Smart matching interface for lost and found items.
-- Centralized item management.
+- Smart matching of lost and found items.
+- Update item recovery status.
 
-Technologies Used
+🛠️ Technologies Used
 
 - Python
 - Flask
-- HTML
-- CSS
+- HTML5
+- CSS3
+- JavaScript
 - SQLite
-- Pytest
 - Git and GitHub
-- GitHub Actions (CI)
+- Pytest
+- GitHub Actions
+- Render (Deployment)
 
-Project Structure
+📂 Project Structure
 
 Campus-Lost-and-Found/
 │
 ├── .github/
 │   └── workflows/
-│       └── tests.yml
-│
 ├── static/
 │   ├── campus.jpg
 │   └── style.css
-│
 ├── templates/
 │   ├── index.html
 │   ├── admin_login.html
 │   ├── admin_dashboard.html
 │   ├── notifications.html
 │   └── smart_matches.html
-│
 ├── tests/
 │   └── test_app.py
-│
 ├── uploads/
 ├── app.py
+├── requirements.txt
 ├── .gitignore
 └── README.md
 
-Installation and Setup
+⚙️ Installation and Setup
 
 1. Clone the repository:
 
@@ -71,58 +79,59 @@ cd Campus-Lost-and-Found
 
 python -m venv .venv
 
-4. Activate the virtual environment:
+4. Activate the environment (Windows):
 
 .venv\Scripts\activate
 
-5. Install the required dependencies:
+5. Install dependencies:
 
-pip install flask pytest pillow werkzeug
+pip install -r requirements.txt
 
 6. Run the application:
 
 python app.py
 
-7. Open your browser and visit:
+7. Open the browser:
 
 http://127.0.0.1:5000/
 
-Running Automated Tests
+🔐 Admin Configuration
 
-Run the following command in the terminal:
+Admin credentials are securely configured using environment variables.
+
+The following environment variables are used:
+
+- "SECRET_KEY" – Flask application secret key.
+- "ADMIN_USERNAME" – Admin username.
+- "ADMIN_PASSWORD_HASH" – Hashed admin password.
+
+Admin credentials are configured through Render environment variables and are not stored in this public repository.
+
+🧪 Running Automated Tests
+
+Execute the following command:
 
 pytest -v
 
-The test cases verify the homepage loading and the presence of the Campus Lost and Found content.
+🚀 Deployment
 
-Continuous Integration (CI)
+The application is deployed using Render.
 
-GitHub Actions is configured to automatically install dependencies and execute automated tests whenever code changes are pushed to the repository.
+Live URL:
+https://campus-lost-and-found-26jc.onrender.com
 
-This helps verify that the application continues to work correctly after code updates.
+GitHub is connected to Render for deployment from the main branch.
 
-Future Improvements
+🔮 Future Enhancements
 
 - Student registration and authentication.
-- Image-based item identification.
-- Improved matching between lost and found reports.
-- Email or real-time notifications.
+- Email notifications.
+- Improved item-matching functionality.
 - Enhanced search and filtering.
+- Persistent cloud database and image storage.
 
-Author
+👩‍💻 Author
 
 Krithika P Rai
 
-Campus Lost and Found — A college-focused innovation project.
-Admin Login Credentials
-
-Use the following demo credentials to access the admin dashboard:
-
-- Username: admin
-- Password: CampusAdmin@2027!
-
-Admin Functionalities
-
-- View submitted claims.
-- Approve or reject claims.
-- Update item recovery status.
+CampusConnect – Connecting Students with Their Lost Belongings.
