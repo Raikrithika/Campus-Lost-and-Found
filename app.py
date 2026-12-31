@@ -497,7 +497,6 @@ def mark_recovered(item_id):
 
     flash("Item marked as recovered successfully!")
     return redirect(url_for("admin_dashboard"))
-
+init_db()
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
