@@ -172,42 +172,44 @@ def smart_matches():
             score = calculate_similarity(
             lost,
             found
-            )
+        )
 
-            if score >= 0.60:
+        if score >= 0.60:
 
-             pair = (lost["id"], found["id"])
+            pair = (lost["id"], found["id"])
 
-    if pair not in seen_pairs:
-        seen_pairs.add(pair)
+            if pair not in seen_pairs:
+                seen_pairs.add(pair)
 
-    matches.append({
-    "lost": lost,
-    "found": found,
-    "score": round(score * 100)
-})
+                matches.append({
+                    "lost": lost,
+                    "found": found,
+                    "score": round(score * 100)
+                })
 
-# Create notification for the lost item
-    message = (
-    f"Possible match found for your lost item: "
-    f"{lost['item_name']} at {found['location']}."
-)
-    existing_notification = connection.execute(
-    """
-    SELECT id FROM notifications
-    WHERE item_id = ? AND message = ?
-    """,
-    (lost["id"], message)
-).fetchone()
+                # Create notification for the lost item
+                message = (
+                    f"Possible match found for your lost item: "
+                    f"{lost['item_name']} at {found['location']}."
+                )
 
-    if not existing_notification:
-      connection.execute(
-        """
-        INSERT INTO notifications (item_id, message)
-        VALUES (?, ?)
-        """,
-        (lost["id"], message)
-    )   
+                existing_notification = connection.execute(
+                    """
+                    SELECT id FROM notifications
+                    WHERE item_id = ? AND message = ?
+                    """,
+                    (lost["id"], message)
+                ).fetchone()
+
+                if not existing_notification:
+                    connection.execute(
+                        """
+                        INSERT INTO notifications (item_id, message)
+                        VALUES (?, ?)
+                        """,
+                        (lost["id"], message)
+                    )
+
     connection.commit()
     connection.close()
 
