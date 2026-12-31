@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="claim-section">
+        <h2>Admin Login</h2>
+        <p>Login to manage CampusConnect claims.</p>
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username"
+                       placeholder="Enter admin username" required>
+            </div>
+
+            <div class="password-container">
+    <input type="password" id="adminPassword" name="password"
+           placeholder="Enter admin password" required>
+
+    <button type="button" id="togglePassword">
+        Show
+    </button>
+</div>
+
+            <button type="submit" class="claim-btn">
+                Login
+            </button>
+
+        </form>
+        <a href="{{ url_for('home') }}" class="back-home">
+    ← Back to Home
+</a>
+    </section>
+<script>
+const passwordInput = document.getElementById("adminPassword");
+const toggleButton = document.getElementById("togglePassword");
+
+toggleButton.addEventListener("click", function () {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleButton.textContent = "Hide";
+    } else {
+        passwordInput.type = "password";
+        toggleButton.textContent = "Show";
+    }
+});
+</script>
+</body>
+</html>

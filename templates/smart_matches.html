@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Smart Matches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="items-section">
+        <h1>Smart Lost & Found Matches</h1>
+        <p>Possible matches identified by CampusConnect.</p>
+
+        {% if matches %}
+            <div class="items-container">
+
+                {% for match in matches %}
+                    <div class="item-card match-card">
+
+                        <h3>Possible Match Found!</h3>
+
+                        <p><strong>Lost Item:</strong>
+                            {{ match['lost']['item_name'] }}
+                        </p>
+
+                        <p><strong>Found Item:</strong>
+                            {{ match['found']['item_name'] }}
+                        </p>
+
+                        <p><strong>Lost Location:</strong>
+                            {{ match['lost']['location'] }}
+                        </p>
+
+                        <p><strong>Found Location:</strong>
+                            {{ match['found']['location'] }}
+                        </p>
+
+                        <p class="match-score">
+    Overall Match Score: {{ match['score'] }}%
+</p>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <p>No possible matches found yet. Check again when new reports are submitted.</p>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}">← Back to Home</a>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Notifications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <section class="items-section">
+        <h1>CampusConnect Notifications 🔔</h1>
+        <p>Updates about possible matches for lost items.</p>
+
+        {% if notifications %}
+            <div class="items-container">
+                {% for notification in notifications %}
+                    <div class="item-card">
+                        <h3>Possible Match Found!</h3>
+                        <p>{{ notification['message'] }}</p>
+
+                        {% if notification['is_read'] == 0 %}
+                            <span class="recovered-badge">New</span>
+                        {% else %}
+                            <span>Read</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No notifications yet.</p>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}">← Back to Home</a>
+    </section>
+
+</body>
+</html>

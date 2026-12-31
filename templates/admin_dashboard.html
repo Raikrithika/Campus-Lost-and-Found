@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-message">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+    <section class="items-section">
+        <h1>CampusConnect Admin Dashboard</h1>
+        <!-- Dashboard Statistics -->
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Reports</h3>
+        <p>{{ total_reports }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Lost Items</h3>
+        <p>{{ lost_items }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Found Items</h3>
+        <p>{{ found_items }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Claims</h3>
+        <p>{{ pending_claims }}</p>
+    </div>
+
+</div>
+        <form action="{{ url_for('admin_logout') }}" method="POST">
+    <button type="submit">Logout</button>
+</form>
+        <p>Review student claims and manage item recovery.</p>
+
+        {% if claims %}
+            <div class="items-container">
+                {% for claim in claims %}
+                    <div class="item-card">
+                        <h3>{{ claim['item_name'] }}</h3>
+
+                        <p><strong>Category:</strong> {{ claim['category'] }}</p>
+                        <p><strong>Location:</strong> {{ claim['location'] }}</p>
+                        <p><strong>Student:</strong> {{ claim['student_name'] }}</p>
+                        <p><strong>Email:</strong> {{ claim['student_email'] }}</p>
+                        <p><strong>Ownership Details:</strong> {{ claim['ownership_proof'] }}</p>
+                        <p><strong>Status:</strong> {{ claim['status'] }}</p>
+                        {% if claim['status'] == 'Approved' %}
+    <form method="POST"
+          action="{{ url_for('mark_recovered', item_id=claim['item_id']) }}">
+
+        <button type="submit" class="claim-btn">
+            Mark Item as Recovered
+        </button>
+
+    </form>
+{% endif %}
+                        {% if claim['status'] == 'Pending' %}
+    <form method="POST"
+          action="{{ url_for('update_claim', claim_id=claim['id']) }}"
+          style="display: inline;">
+
+        <button type="submit" name="status"
+                value="Approved" class="claim-btn">
+            Approve
+        </button>
+
+        <button type="submit" name="status"
+                value="Rejected" class="claim-btn"
+                style="background-color: #c0392b;">
+            Reject
+        </button>
+
+    </form>
+{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No claims have been submitted yet.</p>
+        {% endif %}
+    </section>
+
+</body>
+</html>
