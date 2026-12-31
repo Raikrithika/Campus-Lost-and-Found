@@ -114,3 +114,15 @@ Author
 Krithika P Rai
 
 Campus Lost and Found — A college-focused innovation project.
+Admin Login Credentials
+
+Use the following demo credentials to access the admin dashboard:
+
+- Username: admin
+- Password: CampusAdmin@2027!
+
+Admin Functionalities
+
+- View submitted claims.
+- Approve or reject claims.
+- Update item recovery status.
