@@ -135,3 +135,15 @@ GitHub is connected to Render for deployment from the main branch.
 Krithika P Rai
 
 CampusConnect – Connecting Students with Their Lost Belongings.
+Continuous Integration with GitHub Actions
+
+CampusConnect uses GitHub Actions to automate testing.
+
+- Tests run automatically whenever code is pushed to the main branch.
+- Pytest executes the automated test cases.
+- The workflow checks the application's main functionality.
+- GitHub Actions displays the test results as successful or failed.
+
+Workflow file: ".github/workflows/tests.yml"
+
+This helps maintain code quality and identify errors whenever changes are made to the project.
